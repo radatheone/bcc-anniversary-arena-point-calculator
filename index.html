@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCC Anniversary arena point calculator</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: #2f2f4f;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    background: #ff9800;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ffa726;
+}
+
+.result {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>BCC Anniversary arena point calculator</h1>
+
+    <input type="number" id="rating" placeholder="Add meg a ratinget">
+
+    <select id="mode">
+        <option value="2v2">2v2</option>
+        <option value="3v3">3v3</option>
+        <option value="5v5">5v5</option>
+    </select>
+
+    <button onclick="calculatePoints()">Számolás</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculatePoints() {
+    let r = parseFloat(document.getElementById("rating").value);
+    let mode = document.getElementById("mode").value;
+
+    if (isNaN(r)) {
+        document.getElementById("result").innerHTML = "Adj meg egy érvényes ratinget!";
+        return;
+    }
+
+    // Alap képlet
+    let p = ((1651.94 - 475) / (1 + 2500000 * Math.exp(-0.009 * r)) + 475) * 1.5;
+
+    // Szorzók
+    let multiplier = 1;
+
+    if (mode === "2v2") {
+        multiplier = 0.76;
+    } else if (mode === "3v3") {
+        multiplier = 0.88;
+    } else if (mode === "5v5") {
+        multiplier = 1.0;
+    }
+
+    let realPoints = p * multiplier;
+
+    document.getElementById("result").innerHTML =
+        "Valós pont: " + Math.round(realPoints);
+}
+</script>
+
+</body>
+</html>
