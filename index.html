@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,7 +64,7 @@ button:hover {
 <div class="container">
     <h1>BCC Anniversary arena point calculator</h1>
 
-    <input type="number" id="rating" placeholder="Add meg a ratinget">
+    <input type="number" id="rating" placeholder="Current rating">
 
     <select id="mode">
         <option value="2v2">2v2</option>
@@ -72,7 +72,7 @@ button:hover {
         <option value="5v5">5v5</option>
     </select>
 
-    <button onclick="calculatePoints()">Számolás</button>
+    <button onclick="calculatePoints()">Calculate</button>
 
     <div class="result" id="result"></div>
 </div>
@@ -83,14 +83,14 @@ function calculatePoints() {
     let mode = document.getElementById("mode").value;
 
     if (isNaN(r)) {
-        document.getElementById("result").innerHTML = "Adj meg egy érvényes ratinget!";
+        document.getElementById("result").innerHTML = "Please enter a valid rating!";
         return;
     }
 
-    // Alap képlet
+    // Base formula
     let p = ((1651.94 - 475) / (1 + 2500000 * Math.exp(-0.009 * r)) + 475) * 1.5;
 
-    // Szorzók
+    // Mode multipliers
     let multiplier = 1;
 
     if (mode === "2v2") {
@@ -104,7 +104,7 @@ function calculatePoints() {
     let realPoints = p * multiplier;
 
     document.getElementById("result").innerHTML =
-        "Valós pont: " + Math.round(realPoints);
+        "Points: " + Math.round(realPoints);
 }
 </script>
 
